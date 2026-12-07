@@ -5,7 +5,8 @@ DEBUG = True
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
-    "192.168.240.60"
+    "192.168.240.60",
+    "192.168.34.119"
 ]
 
 DATABASES = {
