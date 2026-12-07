@@ -1,32 +1,35 @@
+{% extends "base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="فروشگاه بافت کده،عرضه کننده انواع لیف حمام و اسکاچ با کیفیت و تنوع بالا.">
-    <title>بافت کده</title>
-    <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-</head>
-<body>
-    <!--header-->
-    <header>
-        <section class="nav">
-            <div class="container">
-                <a href="/" class="logo">خانه</a>
-                <div class="header-actions">
-                    <a href="/shop" aria-label="فروشگاه">
-                        <i class="fa-solid fa-store"></i>
-                        <span>فروشگاه</span>
-                    </a>
-                    <a href="/cart" aria-label="سبد خرید">
-                        <i class="fa-solid fa-basket-shopping"></i>
-                        <span>سبد خرید</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+
+{% block title %}
+بافت کده | فروشگاه لیف و محصولات بهداتشی
+{% endblock %}
+
+{% block head %}
+بافت کده|خانه
+{% endblock %}
+
+{% block url %}
+/
+{% endblock %}
+
+{% block nav %}
+/shop/
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+{% endblock %}
+
+    {% block content %}
         <section class="search">
             <form action="">
                 <input
@@ -41,6 +44,7 @@
             </form>
         </section>
     </header>
+
     <main>
         <!--hero-->
         <section class="hero">
@@ -235,33 +239,5 @@
                 </div>
             </div>
         </section>
-
     </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-about">
-                <h2>بافت کده</h2>
-                <p>
-                    همراه شما در انتخاب محصولات بهداشتی و مراقبتی.
-                </p>
-            </div>
-            <div class="footer-links">
-                <h3>دسترسی سریع</h3>
-                <ul>
-                    <li><a href="/">خانه</a></li>
-                    <li><a href="/shop/">فروشگاه</a></li>
-                </ul>
-            </div>
-            <div class="footer-contact">
-                <h3>ارتباط با ما</h3>
-                <a href="tel:09122398110">09122398110</a>
-            </div>
-            <div class="footer-bottom">
-                <p>تمامی حقوق این وب‌سایت متعلق به بافت کده است.</p>
-            </div>
-        </div>
-    </footer>
-</body>
-</html>
+    {% endblock %}
