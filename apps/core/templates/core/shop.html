@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده|محصولات
+{% endblock %}
+
+{% block head %}
+بافت کده|فروشگاه
+{% endblock %}
+
+{% block url %}
+/shop/
+{% endblock %}
+
+{% block nav %}
+/
+{% endblock %}
+
+{% block nav-title %}
+خانه
+{% endblock %}
+
+{% block icon %}
+fa-home
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/shop.css' %}">
+{% endblock %}
+
+    {% block content %}
+        <section class="filter">
+            <label for="categories">انتخاب دسته بندی:</label>
+            <select name="categories" id="categories">
+                <option value="kamvaei">کاموایی</option>
+                <option value="umush">یوموش</option>
+                <option value="skach">اسکاچ</option>
+                <option value="both">کاموایی و یوموش</option>
+            </select>
+        </section>
+    </header>
+    <!--main-->
+    <main>
+        <section class="products">
+            <div class="container">
+                <div class="section-header">
+                    <h2>محصولات</h2>
+                </div>
+                
+                <div class="product-grid">
+                    <article class="product-card">
+                                                <a href="/product/natural-loofah">
+                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
+                            <h3>لیف ستاره ای</h3>
+                        </a>
+                        <p>250,000 تومان</p>
+                        <a href="/product/natural-loofah/" class="btn">
+                            مشاهده محصول
+                        </a>
+                    </article>
+
+                    <article class="product-card">
+                                                <a href="/product/natural-loofah">
+                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
+                            <h3>لیف ستاره ای</h3>
+                        </a>
+                        <p>250,000 تومان</p>
+                        <a href="/product/natural-loofah/" class="btn">
+                            مشاهده محصول
+                        </a>
+                    </article>
+
+                    <article class="product-card">
+                                                <a href="/product/natural-loofah">
+                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
+                            <h3>لیف ستاره ای</h3>
+                        </a>
+                        <p>250,000 تومان</p>
+                        <a href="/product/natural-loofah/" class="btn">
+                            مشاهده محصول
+                        </a>
+                    </article>
+
+                    <article class="product-card">
+                                                <a href="/product/natural-loofah">
+                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
+                            <h3>لیف ستاره ای</h3>
+                        </a>
+                        <p>250,000 تومان</p>
+                        <a href="/product/natural-loofah/" class="btn">
+                            مشاهده محصول
+                        </a>
+                    </article>
+
+                    <article class="product-card">
+                                                <a href="/product/natural-loofah">
+                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
+                            <h3>لیف ستاره ای</h3>
+                        </a>
+                        <p>250,000 تومان</p>
+                        <a href="/product/natural-loofah/" class="btn">
+                            مشاهده محصول
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+    {% endblock %}
