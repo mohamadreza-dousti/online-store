@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #69775b;
+    --primary-dark: #4f5c43;
+    --secondary: #e9e1d3;
+    --background: #faf9f6;
+    --surface: #ffffff;
+    --text: #302f2a;
+    --text-light: #77746c;
+    --border: #eae7df;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 5px 20px rgba(48, 47, 42, 0.06);
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    direction: rtl;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: 0 auto;
+}
+
+/* =========================
+   Header
+========================= */
+
+header {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav {
+    padding: 18px 0;
+    background-color: #edf1e8;
+}
+
+
+.nav .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--primary-dark);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header-actions a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.header-actions a i {
+    color: var(--primary);
+    font-size: 18px;
+}
+
+.header-actions a:hover {
+    color: var(--primary);
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    background: #30372b;
+    color: #fff;
+    padding: 55px 0 20px;
+}
+
+footer .container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+footer h3 {
+    font-size: 17px;
+    margin-bottom: 18px;
+    color: #e4e9dc;
+}
+
+footer p,
+footer a {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links a {
+    display: inline-block;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+}
+
+.footer-bottom {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding-top: 20px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-size: 13px;
+}
+
+
+/* =========================
+   Responsive - Mobile
+========================= */
+    .nav {
+        padding: 12px 0;
+    }
+
+    .nav .container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .hero-content h1 {
+        font-size: 27px;
+    }
+
+
+    .logo {
+        font-size: 21px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .header-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 15px;
+        width: auto;
+    }
+
+    .header-actions a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        gap: 5px;
+        white-space: nowrap;
+    }
+
+    .header-actions a i {
+        font-size: 16px;
+    }
+
+    /* Footer */
+
+    footer {
+        padding: 35px 0 18px;
+    }
+
+    footer .container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+
+    footer h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+
+    footer h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    footer p,
+    footer a {
+        font-size: 13px;
+    }
+
+    .footer-bottom {
+        margin-top: 0;
+        padding-top: 15px;
+    }
+
+    .footer-bottom p {
+        font-size: 11px;
+    }
