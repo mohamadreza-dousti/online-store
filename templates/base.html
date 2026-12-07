@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <section class="nav">
+            <div class="container">
+                <a href="{% block url %}{% endblock %}" class="logo">{% block head %}{% endblock %}</a>
+                <div class="header-actions">
+                    <a href="{% block nav %}{% endblock %}">
+                        <i class="fa-solid {% block icon %}{% endblock %}"></i>
+                        <span>{% block nav-title %}{% endblock %}</span>
+                    </a>
+                    <a href="/cart/">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                        <span>سبد خرید</span>
+                    </a>
+                    <a href="/account/">
+                        <i class="fa-solid fa-circle-user"></i>
+                        <span>ورود یا ثبت نام</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        {% block header-custom-sec %}
+        {% endblock %}
+
+        {% block content %}
+        {% endblock %}
+
+
+    <footer>
+        <div class="container">
+            <div class="footer-about">
+                <h2>بافت کده</h2>
+                <p>همراه شما در انتخاب محصولات بهداشتی و مراقبتی.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>دسترسی سریع</h3>
+                <ul>
+                    <li><a href="/">خانه</a></li>
+                    <li><a href="/shop/">فروشگاه</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>ارتباط با ما</h3>
+                <a href="tel:09122398110">09122398110</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>تمامی حقوق این وب‌سایت متعلق به بافت کده است.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
