@@ -1,0 +1,108 @@
+
+/* =========================
+   About Page
+========================= */
+
+.about-page {
+    direction: rtl;
+    padding: 70px 20px;
+    background-color: #f8faf9;
+    color: #333;
+}
+
+.about-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.about-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.about-header h1 {
+    font-size: 32px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.about-header h1::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background-color: #00bfa5;
+    margin: 15px auto 0;
+    border-radius: 5px;
+}
+
+.about-content {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+    line-height: 2.2;
+}
+
+.about-content p {
+    font-size: 16px;
+    color: #666;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+.about-content h2 {
+    font-size: 23px;
+    color: #00a991;
+    margin: 30px 0 12px;
+}
+
+.about-content h2::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 22px;
+    background-color: #00bfa5;
+    border-radius: 5px;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    .about-page {
+        padding: 45px 15px;
+    }
+
+    .about-header h1 {
+        font-size: 26px;
+    }
+
+    .about-content {
+        padding: 25px 20px;
+    }
+
+    .about-content p {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .about-content h2 {
+        font-size: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-page {
+        padding: 35px 12px;
+    }
+
+    .about-content {
+        padding: 22px 16px;
+    }
+
+    .about-header {
+        margin-bottom: 30px;
+    }
+}
