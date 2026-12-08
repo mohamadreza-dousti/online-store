@@ -9,5 +9,8 @@ def custom_404(request, exception):
 def custom_500(request):
     return render(request, "core/errors/500.htnml", status=500)
 
-def shop(request):
-    return render(request, "core/shop.html")
+def about(request):
+    return render(request, "core/about.html")
+
+def contact(request):
+    return render(request, "core/contact.html")
