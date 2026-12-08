@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+بافت کده | درباره ما
+{% endblock %}
+
+{% block head %}
+بافت کده|درباره ما
+{% endblock %}
+
+{% block url %}
+/about/
+{% endblock %}
+
+{% block nav %}
+/shop/
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/about.css' %}">
+{% endblock %}
+
+    {% block content %}
+</header>
+<main class="about-page">
+    <div class="about-container">
+        <div class="about-header">
+            <h1>درباره بافت کده</h1>
+        </div>
+        <div class="about-content">
+            <p>
+                در بافت کده، هر سفارش با دقت و متناسب با مشخصات انتخابی شما آماده می‌شود. پس از ثبت سفارش، فرایند بافت با استفاده از مرغوب‌ترین مواد اولیه آغاز شده و پس از تکمیل و کنترل کیفیت، محصول شما با دقت بسته‌بندی و آماده ارسال خواهد شد.
+
+        ما باور داریم هر محصول دست‌بافت، حاصل هنر، ظرافت و توجه به جزئیات است.</p>
+            <h2>هدف ما</h2>
+            <p>
+                ما در بافت کده تلاش می‌کنیم مجموعه‌ای از محصولات
+                بهداشتی و مراقبتی باکیفیت را در اختیار شما قرار دهیم
+                تا تجربه‌ای بهتر از خرید و مراقبت روزانه داشته باشید.
+            </p>
+            <h2>چرا بافت کده؟</h2>
+            <p>
+                تنوع بالا در رنگ و مدل.
+                ارسال به سراسر کشور.
+                پشتیبانی 24 ساعته در تلگرام و روبیکا.
+                ضمانت بازگشت سه روزه.
+            </p>
+        </div>
+    </div>
+</main>
+{% endblock %}

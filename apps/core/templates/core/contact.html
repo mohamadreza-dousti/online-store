@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+بافت کده | ارتباط با ما
+{% endblock %}
+
+{% block head %}
+بافت کده|ارتباط با ما
+{% endblock %}
+
+{% block url %}
+/contact/
+{% endblock %}
+
+{% block nav %}
+/shop/
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/contact.css' %}">
+{% endblock %}
+
+    {% block content %}
+</header>
+
+<main class="contact-page">
+    <div class="contact-container">
+
+        <div class="contact-header">
+            <h1>ارتباط با بافت کده</h1>
+        </div>
+
+        <div class="contact-content">
+            <p>
+                سوال یا پیشنهادی دارید؟ خوشحال می‌شویم با ما در ارتباط باشید.
+            </p>
+
+            <ul class="contact-list">
+                <li>
+                    <i class="fa-solid fa-phone"></i>
+                    <span>تلفن</span>
+                    <a href="tel:09122398110" dir="ltr">09122398110</a>
+                </li>
+
+                <li>
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>پشتیبانی تلگرام</span>
+                    <a href="https://t.me/YourUsername">ارتباط در تلگرام</a>
+                </li>
+
+                <li>
+                    <i class="fa-solid fa-comment-dots"></i>
+                    <span>پشتیبانی روبیکا</span>
+                    <a href="https://rubika.ir/YourUsername">ارتباط در روبیکا</a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</main>
+{% endblock %}
