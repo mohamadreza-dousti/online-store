@@ -23,4 +23,5 @@ handler500 = "apps.core.views.custom_500"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", include("apps.core.urls")),
+    path("shop/", include("apps.shop.urls")),
 ]
