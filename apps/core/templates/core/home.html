@@ -50,7 +50,8 @@ fa-store
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <h1>لطافت و کیفیت،در هر تار و پود</h1>
+                    <h1>خرید لیف حمام</h1>   
+                    <h2>لطافت و کیفیت،در هر تار و پود</h2>                 
                     <p>
                         با لیف‌های کاموایی باکیفیت، تجربه‌ای متفاوت از استحمام و مراقبت روزانه را تجربه کنید.
                     </p>
@@ -59,7 +60,7 @@ fa-store
                     </a>
                 </div>
                 <div class="hero-image">
-                    <img src="{% static 'core/images/hero.png' %}" alt="فروشگاه بافت کده">
+                    <img src="{% static 'core/images/hero.webp' %}" alt="فروشگاه بافت کده">
                 </div>
             </div>
         </section>
@@ -71,7 +72,7 @@ fa-store
                     <p>انتخاب محصولات با کیفیت</p>
                 </div>
                 <div class="trust-item">
-                    <h3>تنوع محصولات</h3>
+                    <h3>تنوع لیف و اسکاچ</h3>
                     <p>محصولات متنوع برای نیاز های شما</p>
                 </div>
                 <div class="trust-item">
@@ -94,18 +95,24 @@ fa-store
                 <div class="category-grid">
                     <a href="/shop/?category=kamvaei" class="category-card">
                         <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h3>لیف حمام کاموایی</h3>
+                        <h2>لیف حمام کاموایی</h2>
                     </a>
 
                     <a href="/shop/?category=kamvaei" class="category-card">
                         <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h3>لیف حمام کاموایی</h3>
+                        <h2>لیف حمام یوموش</h2>
                     </a>
 
                     <a href="/shop/?category=kamvaei" class="category-card">
                         <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h3>لیف حمام کاموایی</h3>
+                        <h2>ست لیف حمام</h2>
                     </a>
+                    <div class="category-more">
+                        <button type="button" class="btn-view-all" id="viewAllCategories">
+                            مشاهده همه
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -179,18 +186,21 @@ fa-store
                 </div>
                 <div class="features-grid">
                     <div class="feature-card">
-                        <h3>کیفیت قابل اعتماد</h3>
-                        <p>توجه به کیفیت و انتخاب محصولات مناسب.</p>
+                        <h3>ضمانت کیفیت</h3>
+                        <p>سه روز ضمانت بازگشت کالا</p>
+                        <i class="fa-solid fa-award"></i>
                     </div>
 
                     <div class="feature-card">
                         <h3>تنوع محصولات</h3>
                         <p>محصولاتی متناسب با نیازهای مختلف.</p>
+                        <i class="fa-solid fa-star"></i>
                     </div>
 
                     <div class="feature-card">
-                        <h3>قیمت مناسب</h3>
-                        <p>تلاش برای ارائه محصولات با قیمت منصفانه.</p>
+                        <h3>ارسال سریع</h3>
+                        <p>ارسال به سراسر کشور</p>
+                        <i class="fa-solid fa-truck-fast"></i>
                     </div>
                 </div>
             </div>
@@ -211,7 +221,7 @@ fa-store
         <section class="about-us">
             <div class="container">
                 <div class="about-image">
-                    <img src="{% static 'core/images/about.webp' %}" alt="درباره فروشگاه بافت کده">
+                    <img src="{% static 'core/images/about_pic.webp' %}" alt="درباره فروشگاه بافت کده">
                 </div>
                 <div class="about-content">
                     <h2>درباره بافت کده</h2>
@@ -221,6 +231,13 @@ fa-store
                         تا تجربه‌ای بهتر از خرید و مراقبت روزانه داشته باشید.
                     </p>
                 </div>
+            </div>
+            <div class="about-actions">
+                <a href="about/">
+                    <button type="button" class="btn-about" id="aboutUsBtn">
+                        درباره ما بیشتر بخوانید
+                    </button>
+                </a>
             </div>
         </section>
 
@@ -237,6 +254,23 @@ fa-store
                     <p>ربات پشتیبان تلگرام: غیرفعال</p>
                     <p>ربات پشتیبان روبیکا: غیرفعال</p>
                 </div>
+            </div>
+            <div class="contact-actions">
+                <a href="contact/">
+                    <button type="button" class="btn-contact" id="contactUsBtn">
+                        ارتباط بیشتر با ما
+                    </button>
+                </a>
+            </div>
+        </section>
+    
+        <section class="together">
+            <div class="content-together">
+                <p>
+                    این قیمت‌ها شایسته شما نیست
+                    <i class="fa-solid fa-face-smile"></i>
+                    عذرخواهی ما را پذیرا باشید.
+                </p>
             </div>
         </section>
     </main>
