@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+محصول<!--dynamic get from db-->
+{% endblock %}
+
+{% block head %}
+بافت کده|محصول
+{% endblock %}
+
+{% block url %}
+<!--dynamic get from db-->
+{% endblock %}
+
+{% block nav %}
+/shop/
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/css/product_detail.css' %}">
+{% endblock %}
+
+    {% block content %}
+    </header>
+    <main class="product-page">
+        <nav class="breadcrumb" aria-label="مسیر صفحه">
+            <a href="/">خانه</a>
+            <span>/</span>
+            <a href="/shop/">فروشگاه</a>
+            <span>/</span>
+            <a href="#">نام دسته‌بندی</a>
+            <span>/</span>
+            <span aria-current="page">نام محصول</span>
+        </nav>
+
+        <section class="product-overview">
+            <div class="product-gallery">
+                <div class="product-thumbnails">
+                    <button type="button" aria-label="تصویر اول">
+                        <img src="" alt="نمای اول محصول">
+                    </button>
+                    <button type="button" aria-label="تصویر دوم">
+                        <img src="" alt="نمای دوم محصول">
+                    </button>
+                    <button type="button" aria-label="تصویر سوم">
+                        <img src="" alt="نمای سوم محصول">
+                    </button>
+                </div>
+
+                <div class="product-image">
+                    <img src="" alt="نام محصول">
+                </div>
+            </div>
+
+            <div class="product-information">
+                <header class="product-header">
+                    <h1>نام محصول</h1>
+                    <div class="product-rating">
+                        <span>★★★★★</span>
+                        <span> (۱۲ نظر)</span>
+                    </div>
+                </header>
+
+                <section class="product-price">
+                    <span class="old-price">۳۰۰,۰۰۰ تومان</span>
+                    <span class="current-price">۲۵۰,۰۰۰ تومان</span>
+                    <span class="discount">۱۷٪ تخفیف</span>
+                </section>
+
+                <section class="product-availability">
+                    <span class="availability-status">موجود </span>
+                </section>
+
+                <section class="product-color">
+                    <h3>رنگ: <span>آبی</span></h3>
+                    <div class="color-options">
+                        <button type="button" aria-label="آبی" class="selected"></button>
+                        <button type="button" aria-label="قرمز"></button>
+                        <button type="button" aria-label="سبز"></button>
+                    </div>
+                </section>
+
+                <section class="product-quantity">
+                    <label for="quantity">تعداد:</label>
+                    <input type="number" id="quantity" min="1" max="30" value="1">
+                </section>
+
+                <div class="product-actions">
+                    <button type="button" class="add-to-cart">
+                        افزودن به سبد خرید
+                    </button>
+                </div>
+
+                <section class="product-short-description">
+                    <p>
+                        توضیحات کوتاه محصول در این قسمت قرار می‌گیرد.
+                    </p>
+                </section>
+
+            </div>
+
+        </section>
+
+        <section class="product-details">
+            <h2>توضیحات و مشخصات محصول</h2>
+            <div class="product-description">
+                <h3>معرفی محصول</h3>
+                <p>
+                    توضیحات کامل محصول در این قسمت قرار می‌گیرد.
+                </p>
+            </div>
+
+            <div class="product-specifications">
+                <h3>مشخصات محصول</h3>
+                <table>
+                    <tbody>
+                        <tr>
+                            <th>جنس</th>
+                            <td>کاموا</td>
+                        </tr>
+                        <tr>
+                            <th>رنگ</th>
+                            <td>آبی</td>
+                        </tr>
+                        <tr>
+                            <th>کاربرد</th>
+                            <td>استحمام</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="related-products">
+            <h2>محصولات مرتبط</h2>
+            <div class="product-grid">
+                <!-- کارت محصولات مرتبط -->
+            </div>
+        </section>
+
+        <section class="customer-reviews">
+            <h2>نظرات کاربران</h2>
+            <div class="review-list">
+                <!-- نظرات ثبت‌شده کاربران -->
+            </div>
+        </section>
+
+    </main>
+{% endblock %}
