@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+بافت کده | نتیجه پرداخت
+{% endblock %}
+
+{% block head %}
+بافت کده | نتیجه پرداخت
+{% endblock %}
+
+{% block url %}
+/payment_result/
+{% endblock %}
+
+{% block nav %}
+/
+{% endblock %}
+
+{% block nav-title %}
+خانه
+{% endblock %}
+
+{% block icon %}
+fa-solid fa-home
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/css/payment_result.css' %}">
+{% endblock %}
+
+
+{% block content %}
+</header>
+<main class="payment-result-page">
+    <div class="container">
+
+        <div class="payment-result-card">
+
+            {% if success %}
+
+                <div class="payment-result-icon success">
+                    ✓
+                </div>
+
+                <h1>پرداخت با موفقیت انجام شد</h1>
+
+                <p>{{ message }}</p>
+
+                {% if order %}
+                    <div class="payment-details">
+                        <div>
+                            <span>شماره سفارش</span>
+                            <strong>{{ order.order_number }}</strong>
+                        </div>
+
+                        <div>
+                            <span>مبلغ پرداختی</span>
+                            <strong>
+                                {{ order.total_amount|floatformat:0 }}
+                                تومان
+                            </strong>
+                        </div>
+
+                        {% if payment.tracking_code %}
+                            <div>
+                                <span>کد رهگیری</span>
+                                <strong>{{ payment.tracking_code }}</strong>
+                            </div>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <a href="/account/orders/" class="result-btn">
+                    مشاهده سفارش‌های من
+                </a>
+
+            {% else %}
+
+                <div class="payment-result-icon failed">
+                    ×
+                </div>
+
+                <h1>پرداخت ناموفق</h1>
+
+                <p>{{ message }}</p>
+
+                {% if order %}
+                    <p>
+                        شماره سفارش:
+                        {{ order.order_number }}
+                    </p>
+                {% endif %}
+
+                <a href="/account/orders/" class="result-btn">
+                    بازگشت به سفارش‌های من
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</main>
+{% endblock %}

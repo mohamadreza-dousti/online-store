@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}
+فروشگاه لیف بافت کده | سبد خرید
+{% endblock %}
+
+{% block head %}
+بافت کده | سبد خرید
+{% endblock %}
+
+{% block url %}
+/cart/
+{% endblock %}
+
+{% block nav %}
+/shop
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/css/cart.css' %}">
+{% endblock %}
+
+{% block content %}
+</header>
+
+<main>
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>سبد خرید شما</h1>
+        </div>
+
+        {% if cart_items %}
+            <div class="cart-content">
+                <section class="cart-products">
+                    {% for item in cart_items %}
+                        <div class="selected-product">
+                            <div class="product-image">
+                                <a href="{% url 'shop:product_detail' item.product.slug %}">
+                                    {% with product_image=item.product.images.all|first %}
+                                        {% if product_image %}
+                                            <img
+                                                src="{{ product_image.image.url }}"
+                                                alt="{{ product_image.alt_text|default:item.product.name }}"
+                                            >
+                                        {% else %}
+                                            <img
+                                                src="{% static 'core/images/product-1.png' %}"
+                                                alt="{{ item.product.name }}"
+                                            >
+                                        {% endif %}
+                                    {% endwith %}
+                                </a>
+                            </div>
+
+                            <div class="product-info">
+                                <div class="product-name">
+                                    <a href="{% url 'shop:product_detail' item.product.slug %}">
+                                        {{ item.product.name }}
+                                    </a>
+                                </div>
+
+                                <div class="product-details">
+                                    <p>
+                                        رنگ:
+                                        <span>
+                                            {% if item.color %}
+                                                {{ item.color.name }}
+                                            {% else %}
+                                                انتخاب نشده
+                                            {% endif %}
+                                        </span>
+                                    </p>
+
+                                    <p>
+                                        قیمت واحد:
+                                        <span>
+                                            {{ item.product.price|intcomma }} تومان
+                                        </span>
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="product-actions"
+                                    data-item-id="{{ item.id }}"
+                                    data-update-url="{% url 'shop:update_cart_item' item.id %}"
+                                    data-remove-url="{% url 'shop:remove_cart_item' item.id %}"
+                                >
+                                    <div class="quantity">
+                                        <button
+                                            type="button"
+                                            class="quantity-btn decrease"
+                                            aria-label="کاهش تعداد"
+                                            {% if item.quantity <= 1 %}disabled{% endif %}
+                                        >
+                                            -
+                                        </button>
+
+                                        <span class="quantity-value">
+                                            {{ item.quantity }}
+                                        </span>
+
+                                        <button
+                                            type="button"
+                                            class="quantity-btn increase"
+                                            aria-label="افزایش تعداد"
+                                            {% if item.quantity >= 99 %}disabled{% endif %}
+                                        >
+                                            +
+                                        </button>
+                                    </div>
+
+                                    <button type="button" class="remove-product">
+                                        <i class="fa-solid fa-trash"></i>
+                                        حذف محصول
+                                    </button>
+                                </div>
+
+                                <div class="product-total">
+                                    <h3 class="line-total">
+                                        {{ item.line_total|intcomma }} تومان
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </section>
+
+                <aside class="cart-summary">
+                    <div class="summary-header">
+                        <h2>خلاصه سفارش</h2>
+                    </div>
+
+                    <div class="summary-details">
+                        <div class="summary-item">
+                            <span>تعداد محصولات</span>
+                            <span id="cart-total-quantity">
+                                {{ total_quantity }} عدد
+                            </span>
+                        </div>
+
+                        <div class="summary-item">
+                            <span>جمع محصولات</span>
+                            <span id="cart-subtotal">
+                                {{ subtotal|intcomma }} تومان
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="accept">
+                        <a href="{% url 'shop:checkout' %}" class="accept-btn">
+                            ادامه خرید
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+
+                    <a href="{% url 'shop:shop' %}" class="continue-shopping">
+                        بازگشت به فروشگاه
+                    </a>
+                </aside>
+            </div>
+
+            <section class="for-you">
+                <div class="for-you-header">
+                    <h2>شاید به کارت بیاد</h2>
+                </div>
+
+                <div class="recommended-products">
+
+                </div>
+            </section>
+
+        {% else %}
+            <section class="empty-cart">
+                <div class="empty-cart-icon">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+
+                <h2>سبد خرید شما خالی است!</h2>
+
+                <p>
+                    هنوز محصولی به سبد خرید خود اضافه نکرده‌اید.
+                    برای مشاهده محصولات به فروشگاه سر بزنید.
+                </p>
+
+                <a href="{% url 'shop:shop' %}" class="empty-cart-btn">
+                    مشاهده فروشگاه
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+            </section>
+
+            <section class="best-sells">
+                <div class="best-sells-header">
+                    <h2>پرفروش ها</h2>
+                </div>
+
+                <div class="best-products">
+                    <!-- Recommended products will be displayed here -->
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</main>
+
+{% endblock %}
+
+<script src="{% static 'shop/js/cart.js' %}"></script>

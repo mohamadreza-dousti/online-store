@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}
+خرید {{ category.name }} | بافت کده
+{% endblock %}
+
+{% block head %}
+بافت کده | فروشگاه
+{% endblock %}
+
+{% block url %}
+/shop/{{ category.slug }}/{% endblock %}
+
+{% block nav %}
+/shop/
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'shop/css/shop.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="shop-header">
+    <div class="section-header">
+        <h1>خرید انواع لیف حمام از بافت کده</h1>
+    </div>
+</section>
+
+<main>
+    <section class="products">
+        <div class="container">
+
+        <div class="cat-name">
+            <h2>
+                {{ category.name }} ها 
+            </h2>
+        </div>
+
+            <div class="product-grid">
+
+                {% for product in products %}
+
+                    <article class="product-card">
+
+                        <a href="{% url 'shop:product_detail' product.slug %}">
+
+                            {% if product.ordered_images %}
+                                <img
+                                    src="{{ product.ordered_images.0.image.url }}"
+                                    alt="{{ product.ordered_images.0.alt_text|default:product.name }}"
+                                >
+                            {% endif %}
+
+                            <h3>{{ product.name }}</h3>
+
+                        </a>
+
+                        <p>{{ product.price|intcomma }} تومان</p>
+
+                        <a
+                            href="{% url 'shop:product_detail' product.slug %}"
+                            class="btn"
+                        >
+                            مشاهده محصول
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <p class="empty-products">
+                        در حال حاضر محصولی در این دسته‌بندی وجود ندارد.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+            {% if page_obj.has_other_pages %}
+
+                <nav class="pagination" aria-label="صفحه‌بندی محصولات">
+
+                    {% if page_obj.has_previous %}
+                        <a
+                            href="?page={{ page_obj.previous_page_number }}"
+                            class="pagination-btn"
+                        >
+                            قبلی
+                        </a>
+                    {% else %}
+                        <span class="pagination-btn disabled">
+                            قبلی
+                        </span>
+                    {% endif %}
+
+                    <div class="pagination-numbers">
+
+                        {% for num in page_obj.paginator.page_range %}
+
+                            {% if page_obj.number == num %}
+                                <span class="pagination-number active">
+                                    {{ num }}
+                                </span>
+                            {% else %}
+                                <a
+                                    href="?page={{ num }}"
+                                    class="pagination-number"
+                                >
+                                    {{ num }}
+                                </a>
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+                    {% if page_obj.has_next %}
+                        <a
+                            href="?page={{ page_obj.next_page_number }}"
+                            class="pagination-btn"
+                        >
+                            بعدی
+                        </a>
+                    {% else %}
+                        <span class="pagination-btn disabled">
+                            بعدی
+                        </span>
+                    {% endif %}
+
+                </nav>
+
+            {% endif %}
+
+        </div>
+    </section>
+</main>
+
+{% endblock %}
