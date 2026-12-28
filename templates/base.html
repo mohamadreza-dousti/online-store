@@ -4,10 +4,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}{% endblock %}</title>
+
+    <meta name="description" content="{% block meta_description %}بافت کده، فروشگاه آنلاین محصولات بهداشتی و مراقبتی شامل لیف حمام، لیف کاموایی، یوموش و اسکاچ.{% endblock %}">
+
+    <meta name="robots" content="{% block meta_robots %}index, follow{% endblock %}">
+
+    <link rel="canonical" href="{% block canonical_url %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="بافت کده">
+    <meta property="og:title" content="{% block og_title %}بافت کده | فروشگاه محصولات بهداشتی و مراقبتی{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}خرید آنلاین محصولات بهداشتی و مراقبتی از بافت کده.{% endblock %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{% block twitter_title %}بافت کده{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}فروشگاه آنلاین محصولات بهداشتی و مراقبتی بافت کده.{% endblock %}">
+
+    <meta property="og:image" content="{% block og_image %}{% static 'core/images/og-image.jpg' %}{% endblock %}">
+
     <link rel="stylesheet" href="{% static 'base.css' %}">
     {% block extra_css %}{% endblock %}
     {% block scripts %}{% endblock %}
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
@@ -23,7 +45,6 @@
                     <a href="{% url 'shop:cart' %}" class="cart-link">
                         <span class="cart-icon-wrapper">
                             <i class="fa-solid fa-basket-shopping"></i>
-
                             <span
                                 id="cart-count"
                                 class="cart-count"
@@ -32,7 +53,6 @@
                                 {{ cart_count }}
                             </span>
                         </span>
-
                         <span>سبد خرید</span>
                     </a>
                     {% if user.is_authenticated %}
@@ -50,12 +70,9 @@
             </div>
         </section>
 
-        {% block header-custom-sec %}
-        {% endblock %}
-
-        {% block content %}
-        {% endblock %}
-
+        {% block header-custom-sec %}{% endblock %}
+        {% block content %}{% endblock %}
+    </header>
 
     <footer>
         <div class="container">
@@ -94,6 +111,7 @@
             </div>
         </div>
     </footer>
+
     {% block extra_js %}{% endblock %}
 </body>
 </html>
