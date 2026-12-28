@@ -221,3 +221,5 @@ __marimo__/
 *.ini
 .env.example
 apps/core/static/core/images/
+
+media/
