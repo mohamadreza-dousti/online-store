@@ -7,6 +7,7 @@
     <title>{% block title %}{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'base.css' %}">
     {% block extra_css %}{% endblock %}
+    {% block scripts %}{% endblock %}
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 <body>
@@ -19,14 +20,32 @@
                         <i class="fa-solid {% block icon %}{% endblock %}"></i>
                         <span>{% block nav-title %}{% endblock %}</span>
                     </a>
-                    <a href="/cart/">
-                        <i class="fa-solid fa-basket-shopping"></i>
+                    <a href="{% url 'shop:cart' %}" class="cart-link">
+                        <span class="cart-icon-wrapper">
+                            <i class="fa-solid fa-basket-shopping"></i>
+
+                            <span
+                                id="cart-count"
+                                class="cart-count"
+                                {% if cart_count == 0 %}style="display: none;"{% endif %}
+                            >
+                                {{ cart_count }}
+                            </span>
+                        </span>
+
                         <span>سبد خرید</span>
                     </a>
-                    <a href="/account/">
-                        <i class="fa-solid fa-circle-user"></i>
-                        <span>ورود یا ثبت نام</span>
-                    </a>
+                    {% if user.is_authenticated %}
+                        <a href="/account/dashboard/">
+                            <i class="fa-solid fa-circle-user"></i>
+                            <span>حساب کاربری</span>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'account:account' %}">
+                            <i class="fa-solid fa-circle-user"></i>
+                            <span>ورود یا ثبت نام</span>
+                        </a>
+                    {% endif %}
                 </div>
             </div>
         </section>
@@ -75,5 +94,6 @@
             </div>
         </div>
     </footer>
+    {% block extra_js %}{% endblock %}
 </body>
 </html>
