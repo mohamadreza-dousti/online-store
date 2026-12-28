@@ -1,8 +1,3 @@
-
-/* =========================
-   Contact Page
-========================= */
-
 .contact-page {
     direction: rtl;
     padding: 70px 20px;
@@ -101,8 +96,6 @@
 .contact-list a:hover {
     color: #00a991;
 }
-
-/* Responsive */
 
 @media (max-width: 768px) {
     .contact-page {

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static humanize %}
 
 {% block title %}
-بافت کده | فروشگاه لیف و محصولات بهداتشی
+بافت کده | فروشگاه لیف و محصولات بهداشتی
 {% endblock %}
 
 {% block head %}
@@ -10,8 +10,7 @@
 {% endblock %}
 
 {% block url %}
-/
-{% endblock %}
+/{% endblock %}
 
 {% block nav %}
 /shop/
@@ -29,249 +28,289 @@ fa-store
 <link rel="stylesheet" href="{% static 'core/css/home.css' %}">
 {% endblock %}
 
-    {% block content %}
-        <section class="search">
-            <form action="">
-                <input
-                    type="search"
-                    name="q"
-                    placeholder="محصول مورد نظر خود را جست و جو کنید"
-                    aria-label="جستجوی محصولات"
-                >
-                <button type="submit" aria-label="جستجو">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-            </form>
-        </section>
-    </header>
+{% block scripts %}
+<script src="{% static 'core/js/home.js' %}"></script>
+{% endblock %}
 
-    <main>
-        <!--hero-->
-        <section class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <h1>خرید لیف حمام</h1>   
-                    <h2>لطافت و کیفیت،در هر تار و پود</h2>                 
-                    <p>
-                        با لیف‌های کاموایی باکیفیت، تجربه‌ای متفاوت از استحمام و مراقبت روزانه را تجربه کنید.
-                    </p>
-                    <a href="/shop/" class="btn">
-                        مشاهده محصولات
-                    </a>
-                </div>
-                <div class="hero-image">
-                    <img src="{% static 'core/images/hero.webp' %}" alt="فروشگاه بافت کده">
-                </div>
+{% block content %}
+
+<section class="search">
+    <form action="{% url 'shop:shop' %}" method="GET">
+        <input
+            type="search"
+            name="q"
+            placeholder="محصول مورد نظر خود را جست و جو کنید"
+            aria-label="جستجوی محصولات"
+            value="{{ search_query }}"
+        >
+        <button type="submit" aria-label="جستجو">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </form>
+</section>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>خرید لیف حمام</h1>
+                <h2>لطافت و کیفیت،در هر تار و پود</h2>
+
+                <p>
+                    با لیف‌های کاموایی باکیفیت، تجربه‌ای متفاوت از استحمام و مراقبت روزانه را تجربه کنید.
+                </p>
+
+                <a href="{% url 'shop:shop' %}" class="btn">
+                    مشاهده محصولات
+                </a>
             </div>
-        </section>
 
-        <section class="trust-bar">
-            <div class="container">
-                <div class="trust-item">
-                    <h3>کیفیت بالا</h3>
-                    <p>انتخاب محصولات با کیفیت</p>
-                </div>
-                <div class="trust-item">
-                    <h3>تنوع لیف و اسکاچ</h3>
-                    <p>محصولات متنوع برای نیاز های شما</p>
-                </div>
-                <div class="trust-item">
-                    <h3>خرید آسان</h3>
-                    <P>تجربه خرید ساده و سریع</P>
-                </div>
-                <div class="trust-item">
-                    <h3>ارسال مطمئن</h3>
-                    <p>تحویل سفارش درب محل شما</p>
-                </div>
+            <div class="hero-image">
+                <img src="{% static 'core/images/hero.webp' %}" alt="فروشگاه بافت کده">
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!--categories-->
-        <section class="categories">
-            <div class="container">
-                <div class="section-header">
-                    <h2>دسته بندی محصولات</h2>
-                </div>
-                <div class="category-grid">
-                    <a href="/shop/?category=kamvaei" class="category-card">
-                        <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h2>لیف حمام کاموایی</h2>
-                    </a>
+    <section class="trust-bar">
+        <div class="container">
+            <div class="trust-item">
+                <h3>کیفیت بالا</h3>
+                <p>انتخاب محصولات با کیفیت</p>
+            </div>
 
-                    <a href="/shop/?category=kamvaei" class="category-card">
-                        <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h2>لیف حمام یوموش</h2>
-                    </a>
+            <div class="trust-item">
+                <h3>تنوع لیف و اسکاچ</h3>
+                <p>محصولات متنوع برای نیاز های شما</p>
+            </div>
 
-                    <a href="/shop/?category=kamvaei" class="category-card">
-                        <img src="{% static 'core/images/kamvaei.png' %}" alt="لیف حمام کاموایی">
-                        <h2>ست لیف حمام</h2>
-                    </a>
+            <div class="trust-item">
+                <h3>خرید آسان</h3>
+                <p>تجربه خرید ساده و سریع</p>
+            </div>
+
+            <div class="trust-item">
+                <h3>ارسال مطمئن</h3>
+                <p>تحویل سفارش درب محل شما</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <h2>دسته بندی محصولات</h2>
+            </div>
+            <div class="category-grid">
+                {% for item in category_cards %}
+                    {% if forloop.counter <= 3 %}
+                        {% if item.slug %}
+                            <a href="{% url 'shop:category_detail' item.slug %}" class="category-card">
+                        {% else %}
+                            <div class="category-card">
+                        {% endif %}
+                    {% else %}
+                        {% if item.slug %}
+                            <a href="{% url 'shop:category_detail' item.slug %}" class="category-card extra-category">
+                        {% else %}
+                            <div class="category-card extra-category">
+                        {% endif %}
+                    {% endif %}
+                        {% if item.image %}
+                            <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                        {% else %}
+                            <img src="{% static 'core/images/kamvaei.png' %}" alt="{{ item.name }}">
+                        {% endif %}
+                        <h2>
+                            {% if item.parent %}
+                                {{ item.parent.name }} > {{ item.name }}
+                            {% else %}
+                                {{ item.name }}
+                            {% endif %}
+                        </h2>
+                    {% if item.slug or forloop.counter > 3 %}
+                        </a>
+                    {% else %}
+                        </div>
+                    {% endif %}
+                {% empty %}
+                    <p>در حال حاضر دسته‌بندی‌ای ثبت نشده است.</p>
+                {% endfor %}
+                {% if category_cards|length > 3 %}
                     <div class="category-more">
-                        <button type="button" class="btn-view-all" id="viewAllCategories">
+                        <button type="button" class="btn-view-all" id="toggleCategories">
                             مشاهده همه
-                            <i class="fa-solid fa-arrow-down"></i>
+                            <i class="fa-solid fa-chevron-down"></i>
                         </button>
                     </div>
-                </div>
+                {% endif %}
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!--best sellers-->
-        <section class="best-sellers">
-            <div class="container">
-                <div class="section-header">
-                    <h2>محصولات پرطرفدار</h2>
-                    <a href="/shop/">مشاهده همه محصولات</a>
-                </div>
-                <div class="product-grid">
+    <section class="best-sellers">
+        <div class="container">
+            <div class="section-header">
+                <h2>محصولات پرطرفدار</h2>
 
-                    <article class="product-card">
-                        <a href="/product/natural-loofah">
-                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
-                            <h3>لیف ستاره ای</h3>
-                        </a>
-                        <p>250,000 تومان</p>
-                        <a href="/product/natural-loofah/" class="btn">
-                            مشاهده محصول
-                        </a>
-                    </article>
-
-                    <article class="product-card">
-                        <a href="/product/natural-loofah">
-                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
-                            <h3>لیف ستاره ای</h3>
-                        </a>
-                        <p>250,000 تومان</p>
-                        <a href="/product/natural-loofah/" class="btn">
-                            مشاهده محصول
-                        </a>
-                    </article>
-
-                    <article class="product-card">
-                        <a href="/product/natural-loofah">
-                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
-                            <h3>لیف ستاره ای</h3>
-                        </a>
-                        <p>250,000 تومان</p>
-                        <a href="/product/natural-loofah/" class="btn">
-                            مشاهده محصول
-                        </a>
-                    </article>
-
-                    <article class="product-card">
-                        <a href="/product/natural-loofah">
-                            <img src="{% static 'core/images/product-1.png' %}" alt="لیف طبیعه">
-                            <h3>لیف ستاره ای</h3>
-                        </a>
-                        <p>250,000 تومان</p>
-                        <a href="/product/natural-loofah/" class="btn">
-                            مشاهده محصول
-                        </a>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!--why us-->
-        <section class="why-us">
-            <div class="container">
-                <div class="section-header">
-                    <h2>چرا بافت کده؟</h2>
-                    <p>
-                        در بافت کده، هر سفارش با دقت و متناسب با مشخصات انتخابی شما آماده می‌شود. پس از ثبت سفارش، فرایند بافت با استفاده از مرغوب‌ترین مواد اولیه آغاز شده و پس از تکمیل و کنترل کیفیت، محصول شما با دقت بسته‌بندی و آماده ارسال خواهد شد.
-
-ما باور داریم هر محصول دست‌بافت، حاصل هنر، ظرافت و توجه به جزئیات است.
-                    </p>
-                </div>
-                <div class="features-grid">
-                    <div class="feature-card">
-                        <h3>ضمانت کیفیت</h3>
-                        <p>سه روز ضمانت بازگشت کالا</p>
-                        <i class="fa-solid fa-award"></i>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>تنوع محصولات</h3>
-                        <p>محصولاتی متناسب با نیازهای مختلف.</p>
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-
-                    <div class="feature-card">
-                        <h3>ارسال سریع</h3>
-                        <p>ارسال به سراسر کشور</p>
-                        <i class="fa-solid fa-truck-fast"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Promotional Banner -->
-        <section class="promotion">
-            <div class="container">
-                <h2>تجربه‌ای تازه از مراقبت روزانه</h2>
-                <p>محصولات مورد نیاز خود را از بافت کده انتخاب کنید.</p>
-                <a href="/shop/" class="btn">
-                    مشاهده فروشگاه
+                <a href="{% url 'shop:shop' %}">
+                    مشاهده همه محصولات
                 </a>
             </div>
-        </section>
 
-        <!-- About Us -->
-        <section class="about-us">
-            <div class="container">
-                <div class="about-image">
-                    <img src="{% static 'core/images/about_pic.webp' %}" alt="درباره فروشگاه بافت کده">
-                </div>
-                <div class="about-content">
-                    <h2>درباره بافت کده</h2>
-                    <p>
-                        ما در بافت کده تلاش می‌کنیم مجموعه‌ای از محصولات
-                        بهداشتی و مراقبتی باکیفیت را در اختیار شما قرار دهیم
-                        تا تجربه‌ای بهتر از خرید و مراقبت روزانه داشته باشید.
-                    </p>
-                </div>
-            </div>
-            <div class="about-actions">
-                <a href="about/">
-                    <button type="button" class="btn-about" id="aboutUsBtn">
-                        درباره ما بیشتر بخوانید
-                    </button>
-                </a>
-            </div>
-        </section>
+            <div class="product-grid">
 
-        <!-- Contact Us -->
-        <section class="contact-us">
-            <div class="container">
-                <h2>ارتباط با ما</h2>
+                {% for product in popular_products %}
+                    <article class="product-card">
+
+                        <a href="{% url 'shop:product_detail' product.slug %}">
+                            {% with product.ordered_images.0 as cover_image %}
+
+                                {% if cover_image %}
+                                    <img
+                                        src="{{ cover_image.image.url }}"
+                                        alt="{{ cover_image.alt_text|default:product.name }}"
+                                    >
+                                {% else %}
+                                    <img
+                                        src="{% static 'core/images/product-1.png' %}"
+                                        alt="{{ product.name }}"
+                                    >
+                                {% endif %}
+
+                            {% endwith %}
+
+                            <h3>{{ product.name }}</h3>
+                        </a>
+
+                        <p>
+                            {{ product.price|floatformat:0|intcomma }} تومان
+                        </p>
+
+                        <a
+                            href="{% url 'shop:product_detail' product.slug %}"
+                            class="btn"
+                        >
+                            مشاهده محصول
+                        </a>
+
+                    </article>
+
+                {% empty %}
+                    <p>در حال حاضر محصولی برای نمایش وجود ندارد.</p>
+                {% endfor %}
+
+            </div>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="container">
+            <div class="section-header-why-us">
+                <h2>چرا بافت کده؟</h2>
+
                 <p>
-                    سوال یا پیشنهادی دارید؟
-                    خوشحال می‌شویم با ما در ارتباط باشید.
-                </p>
-                <div class="contact-info">
-                    <a href="tel:09122398110">09122398110</a>
-                    <p>ربات پشتیبان تلگرام: غیرفعال</p>
-                    <p>ربات پشتیبان روبیکا: غیرفعال</p>
-                </div>
-            </div>
-            <div class="contact-actions">
-                <a href="contact/">
-                    <button type="button" class="btn-contact" id="contactUsBtn">
-                        ارتباط بیشتر با ما
-                    </button>
-                </a>
-            </div>
-        </section>
-    
-        <section class="together">
-            <div class="content-together">
-                <p>
-                    این قیمت‌ها شایسته شما نیست
-                    <i class="fa-solid fa-face-smile"></i>
-                    عذرخواهی ما را پذیرا باشید.
+                    در بافت کده، هر سفارش با دقت و متناسب با مشخصات انتخابی شما آماده می‌شود. پس از ثبت سفارش، فرایند بافت با استفاده از مرغوب‌ترین مواد اولیه آغاز شده و پس از تکمیل و کنترل کیفیت، محصول شما با دقت بسته‌بندی و آماده ارسال خواهد شد.
+
+                    ما باور داریم هر محصول دست‌بافت، حاصل هنر، ظرافت و توجه به جزئیات است.
                 </p>
             </div>
-        </section>
-    </main>
-    {% endblock %}
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>ضمانت کیفیت</h3>
+                    <p>سه روز ضمانت بازگشت کالا</p>
+                    <i class="fa-solid fa-award"></i>
+                </div>
+
+                <div class="feature-card">
+                    <h3>تنوع محصولات</h3>
+                    <p>محصولاتی متناسب با نیازهای مختلف.</p>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div class="feature-card">
+                    <h3>ارسال سریع</h3>
+                    <p>ارسال به سراسر کشور</p>
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promotion">
+        <div class="container">
+            <h2>تجربه‌ای تازه از مراقبت روزانه</h2>
+            <p>محصولات مورد نیاز خود را از بافت کده انتخاب کنید.</p>
+
+            <a href="{% url 'shop:shop' %}" class="btn">
+                مشاهده فروشگاه
+            </a>
+        </div>
+    </section>
+
+    <section class="about-us">
+        <div class="container">
+            <div class="about-image">
+                <img
+                    src="{% static 'core/images/about_pic.webp' %}"
+                    alt="درباره فروشگاه بافت کده"
+                >
+            </div>
+
+            <div class="about-content">
+                <h2>درباره بافت کده</h2>
+
+                <p>
+                    ما در بافت کده تلاش می‌کنیم مجموعه‌ای از محصولات
+                    بهداشتی و مراقبتی باکیفیت را در اختیار شما قرار دهیم
+                    تا تجربه‌ای بهتر از خرید و مراقبت روزانه داشته باشید.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-actions">
+            <a href="/about/">
+                <button type="button" class="btn-about" id="aboutUsBtn">
+                    درباره ما بیشتر بخوانید
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <section class="contact-us">
+        <div class="container">
+            <h2>ارتباط با ما</h2>
+
+            <p>
+                سوال یا پیشنهادی دارید؟
+                خوشحال می‌شویم با ما در ارتباط باشید.
+            </p>
+
+            <div class="contact-info">
+                <a href="tel:09122398110">09122398110</a>
+                <p>ربات پشتیبان تلگرام: غیرفعال</p>
+                <p>ربات پشتیبان روبیکا: غیرفعال</p>
+            </div>
+        </div>
+
+        <div class="contact-actions">
+            <a href="/contact/">
+                <button type="button" class="btn-contact" id="contactUsBtn">
+                    ارتباط بیشتر با ما
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <section class="together">
+        <div class="content-together">
+            <p>
+                این قیمت‌ها شایسته شما نیست
+                <i class="fa-solid fa-face-smile"></i>
+                عذرخواهی ما را پذیرا باشید.
+            </p>
+        </div>
+    </section>
+</main>
+{% endblock %}
