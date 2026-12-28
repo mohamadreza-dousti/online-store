@@ -15,19 +15,41 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
 
+from apps.core.sitemaps import StaticViewSitemap
+from apps.shop.sitemaps import ProductSitemap, CategorySitemap
+
+
 handler404 = "apps.core.views.custom_404"
 handler500 = "apps.core.views.custom_500"
 
+
+sitemaps = {
+    "static": StaticViewSitemap,
+    "products": ProductSitemap,
+    "categories": CategorySitemap,
+}
+
+
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("admin/", admin.site.urls),
+
     path("", include("apps.core.urls")),
     path("shop/", include("apps.shop.urls")),
     path("account/", include("apps.account.urls")),
+
+    path(
+        "sitemap.xml",
+        sitemap,
+        {"sitemaps": sitemaps},
+        name="django.contrib.sitemaps.views.sitemap",
+    ),
 ]
+
 
 if settings.DEBUG:
     urlpatterns += static(
