@@ -1,4 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+@font-face {
+    font-family: "vazirmatn";
+    src: url("./fonts/Vazirmatn-VariableFont_wght.ttf");
+}
 
 :root {
     --primary: #69775b;
@@ -26,7 +29,7 @@ html {
 }
 
 body {
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: "Vazirmatn", sans-serif;
     direction: rtl;
     background-color: var(--background);
     color: var(--text);
@@ -154,6 +157,10 @@ footer a {
     color: #fff;
 }
 
+.footer-contact ul{
+    list-style-type: square;
+}
+
 .footer-bottom {
     grid-column: 1 / -1;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
@@ -254,3 +261,15 @@ footer a {
     .footer-bottom p {
         font-size: 11px;
     }
+
+    /* اصلاح تراز آیکون سبد خرید در هدر */
+
+.header-actions .cart-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 18px;
+    line-height: 1;
+    flex-shrink: 0;
+}
