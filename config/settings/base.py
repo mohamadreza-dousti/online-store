@@ -41,10 +41,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
+    'django.contrib.humanize',
     "apps.core.apps.CoreConfig",
     "apps.shop.apps.ShopConfig",
     "apps.account.apps.AccountConfig",
-    'django.contrib.humanize',
 ]
 
 MIDDLEWARE = [
