@@ -25,6 +25,10 @@
 fa-home
 {% endblock %}
 
+{% block meta_robots %}
+noindex, follow
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'account/css/login.css' %}">
 {% endblock %}
