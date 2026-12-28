@@ -26,6 +26,10 @@
 fa-store
 {% endblock %}
 
+{% block meta_robots %}
+noindex, follow
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'shop/css/cart.css' %}">
 {% endblock %}

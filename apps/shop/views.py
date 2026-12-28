@@ -19,8 +19,6 @@ from django.utils import timezone
 from .models import Order, OrderItem, Payment
 
 
-
-
 def shop(request):
     categories = Category.objects.all()
 
@@ -67,6 +65,7 @@ def shop(request):
         "categories": categories,
         "selected_category": selected_category,
         "search_query": search_query,
+        "is_filtered": bool(search_query or selected_category),
     }
 
     return render(request, "shop/shop.html", context)
@@ -228,6 +227,7 @@ def category_detail(request, slug):
         "category": category,
         "products": page_obj.object_list,
         "page_obj": page_obj,
+        "is_paginated": page_obj.has_other_pages(),
     }
 
     return render(
@@ -235,6 +235,7 @@ def category_detail(request, slug):
         "shop/category_detail.html",
         context,
     )
+
 def cart(request):
     if request.user.is_authenticated:
         cart_obj = Cart.objects.filter(

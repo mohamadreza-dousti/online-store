@@ -1,63 +1,110 @@
+
 {% extends "base.html" %}
 {% load static %}
 {% load static humanize %}
 
 {% block title %}
-فروشگاه لیف بافت کده|محصولات
+    فروشگاه لیف بافت کده|محصولات
+{% endblock %}
+
+{% block meta_description %}
+    خرید انواع لیف حمام، لیف کاموایی، لیف یوموش و اسکاچ از فروشگاه بافت کده. مشاهده محصولات، بررسی قیمت‌ها و سفارش آنلاین با ارسال به سراسر کشور.
+{% endblock %}
+
+{% block og_title %}
+    فروشگاه بافت کده | خرید انواع لیف حمام و اسکاچ
+{% endblock %}
+
+{% block og_description %}
+    انواع لیف حمام کاموایی، یوموش و اسکاچ را در فروشگاه بافت کده مشاهده و آنلاین سفارش دهید.
+{% endblock %}
+
+{% block twitter_title %}
+    فروشگاه بافت کده | محصولات بهداشتی و مراقبتی
+{% endblock %}
+
+{% block twitter_description %}
+    خرید آنلاین انواع لیف حمام، لیف کاموایی، یوموش و اسکاچ از بافت کده.
 {% endblock %}
 
 {% block head %}
-بافت کده|فروشگاه
+    بافت کده|فروشگاه
 {% endblock %}
 
 {% block url %}
-/shop/
+    /shop/
 {% endblock %}
 
 {% block nav %}
-/
+    /
 {% endblock %}
 
 {% block nav-title %}
-خانه
+    خانه
 {% endblock %}
 
 {% block icon %}
-fa-home
+    fa-home
+{% endblock %}
+
+{% block meta_robots %}
+    {% if is_filtered %}
+        noindex, follow
+    {% else %}
+        index, follow
+    {% endif %}
+{% endblock %}
+
+{% block canonical_url %}
+    {{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}
 {% endblock %}
 
 {% block extra_css %}
-<link rel="stylesheet" href="{% static 'shop/css/shop.css' %}">
+    <link rel="stylesheet" href="{% static 'shop/css/shop.css' %}">
 {% endblock %}
 
-    {% block content %}
-        <section class="shop-header">
-            <div class="section-header">
-                <h1>خرید انواع لیف حمام از بافت کده</h1>
-            </div>
-        </section>
-        <section class="filter">
-            <label for="categories">انتخاب دسته بندی:</label>
-            <select name="category" id="categories">
-                <option value="all" {% if not selected_category %}selected{% endif %}>
-                    همه
-                </option>
+{% block content %}
+    <section class="shop-header">
+        <div class="section-header">
+            <h1>
+                خرید
+                {% if selected_category %}
+                    {% if selected_category.parent %}
+                        {{ selected_category.parent.name }} {{ selected_category.name }}
+                    {% else %}
+                        {{ selected_category.name }}
+                    {% endif %}
+                {% else %}
+                    انواع لیف حمام
+                {% endif %}
+                | بافت کده
+            </h1>
+        </div>
+    </section>
 
-                {% for category in categories %}
-                    <option
-                        value="{{ category.slug }}"
-                        {% if selected_category.id == category.id %}selected{% endif %}
-                    >
-                        {% if category.parent %}
-                            {{ category.parent.name }} > {{ category.name }}
-                        {% else %}
-                            {{ category.name }}
-                        {% endif %}
-                    </option>
-                {% endfor %}
-            </select>
-            <i class="fa-solid fa-chevron-down"></i>
-        </section>
+    <section class="filter">
+        <label for="categories">انتخاب دسته بندی:</label>
+        <select name="category" id="categories">
+            <option value="all" {% if not selected_category %}selected{% endif %}>
+                همه
+            </option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category.slug }}"
+                    {% if selected_category.id == category.id %}selected{% endif %}
+                >
+                    {% if category.parent %}
+                        {{ category.parent.name }} > {{ category.name }}
+                    {% else %}
+                        {{ category.name }}
+                    {% endif %}
+                </option>
+            {% endfor %}
+        </select>
+        <i class="fa-solid fa-chevron-down"></i>
+    </section>
+
     </header>
 
     <main>
@@ -68,12 +115,13 @@ fa-home
                         {% if search_query %}
                             نتایج جستجو برای «{{ search_query }}»
                         {% elif selected_category %}
-                            {{ selected_category.name }} ها
+                            {{ selected_category.name }}
                         {% else %}
                             همه محصولات
                         {% endif %}
                     </h2>
                 </div>
+
                 <div class="product-grid">
                     {% for product in products %}
                         <article class="product-card">
@@ -86,7 +134,9 @@ fa-home
                                 {% endif %}
                                 <h3>{{ product.name }}</h3>
                             </a>
+
                             <p>{{ product.price|intcomma }} تومان</p>
+
                             <a
                                 href="{% url 'shop:product_detail' product.slug %}"
                                 class="btn"
@@ -100,61 +150,56 @@ fa-home
                         </p>
                     {% endfor %}
                 </div>
+
                 {% if page_obj.has_other_pages %}
+                    <nav class="pagination" aria-label="صفحه‌بندی محصولات">
+                        {% if page_obj.has_previous %}
+                            <a
+                                href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category|urlencode }}&{% endif %}page={{ page_obj.previous_page_number }}"
+                                class="pagination-btn"
+                            >
+                                قبلی
+                            </a>
+                        {% else %}
+                            <span class="pagination-btn disabled">
+                                قبلی
+                            </span>
+                        {% endif %}
 
-    <nav class="pagination" aria-label="صفحه‌بندی محصولات">
+                        <div class="pagination-numbers">
+                            {% for num in page_obj.paginator.page_range %}
+                                {% if page_obj.number == num %}
+                                    <span class="pagination-number active">
+                                        {{ num }}
+                                    </span>
+                                {% else %}
+                                    <a
+                                        href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category|urlencode }}&{% endif %}page={{ num }}"
+                                        class="pagination-number"
+                                    >
+                                        {{ num }}
+                                    </a>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
 
-        {% if page_obj.has_previous %}
-            <a href="?page={{ page_obj.previous_page_number }}"
-               class="pagination-btn">
-                قبلی
-            </a>
-        {% else %}
-            <span class="pagination-btn disabled">
-                قبلی
-            </span>
-        {% endif %}
-
-        <div class="pagination-numbers">
-
-            {% for num in page_obj.paginator.page_range %}
-
-                {% if page_obj.number == num %}
-
-                    <span class="pagination-number active">
-                        {{ num }}
-                    </span>
-
-                {% else %}
-
-                    <a href="?page={{ num }}"
-                       class="pagination-number">
-                        {{ num }}
-                    </a>
-
+                        {% if page_obj.has_next %}
+                            <a
+                                href="?{% if search_query %}q={{ search_query|urlencode }}&{% endif %}{% if request.GET.category %}category={{ request.GET.category|urlencode }}&{% endif %}page={{ page_obj.next_page_number }}"
+                                class="pagination-btn"
+                            >
+                                بعدی
+                            </a>
+                        {% else %}
+                            <span class="pagination-btn disabled">
+                                بعدی
+                            </span>
+                        {% endif %}
+                    </nav>
                 {% endif %}
-
-            {% endfor %}
-
-        </div>
-
-        {% if page_obj.has_next %}
-            <a href="?page={{ page_obj.next_page_number }}"
-            class="pagination-btn">
-                بعدی
-            </a>
-            {% else %}
-                <span class="pagination-btn disabled">
-                    بعدی
-                </span>
-        {% endif %}
-
-        </nav>
-
-    {% endif %}
             </div>
         </section>
     </main>
 
-<script src="{% static 'shop/js/shop.js' %}"></script>
+    <script src="{% static 'shop/js/shop.js' %}"></script>
 {% endblock %}

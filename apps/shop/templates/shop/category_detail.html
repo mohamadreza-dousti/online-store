@@ -6,6 +6,26 @@
 خرید {{ category.name }} | بافت کده
 {% endblock %}
 
+{% block meta_description %}
+خرید {{ category.name }} باکیفیت از بافت کده. محصولات این دسته‌بندی را مشاهده کنید، قیمت‌ها را بررسی کنید و سفارش خود را به‌صورت آنلاین ثبت کنید.
+{% endblock %}
+
+{% block og_title %}
+خرید {{ category.name }} | بافت کده
+{% endblock %}
+
+{% block og_description %}
+انواع {{ category.name }} را در فروشگاه بافت کده مشاهده کنید و محصول موردنظر خود را آنلاین سفارش دهید.
+{% endblock %}
+
+{% block twitter_title %}
+خرید {{ category.name }} | بافت کده
+{% endblock %}
+
+{% block twitter_description %}
+مشاهده و خرید آنلاین {{ category.name }} از فروشگاه بافت کده.
+{% endblock %}
+
 {% block head %}
 بافت کده | فروشگاه
 {% endblock %}
@@ -25,6 +45,14 @@
 fa-store
 {% endblock %}
 
+{% block meta_robots %}
+index, follow
+{% endblock %}
+
+{% block canonical_url %}
+{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% if page_obj.number > 1 %}?page={{ page_obj.number }}{% endif %}
+{% endblock %}
+
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'shop/css/shop.css' %}">
 {% endblock %}
@@ -33,7 +61,15 @@ fa-store
 
 <section class="shop-header">
     <div class="section-header">
-        <h1>خرید انواع لیف حمام از بافت کده</h1>
+        <h1>
+            خرید
+            {% if category.parent %}
+                {{ category.parent.name }} {{ category.name }}
+            {% else %}
+                {{ category.name }}
+            {% endif %}
+            | بافت کده
+        </h1>
     </div>
 </section>
 
@@ -43,7 +79,7 @@ fa-store
 
         <div class="cat-name">
             <h2>
-                {{ category.name }} ها 
+                {{ category.name }} 
             </h2>
         </div>
 

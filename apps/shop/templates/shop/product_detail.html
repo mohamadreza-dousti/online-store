@@ -3,15 +3,43 @@
 {% load humanize %}
 
 {% block title %}
-محصول<!--dynamic get from db-->
+خرید {{ product.name }} | بافت کده
+{% endblock %}
+
+{% block meta_description %}
+خرید {{ product.name }} از فروشگاه بافت کده. {{ product.description|striptags|truncatechars:140 }} مشاهده قیمت و مشخصات محصول و ثبت سفارش آنلاین با ارسال به سراسر کشور.
+{% endblock %}
+
+{% block og_title %}
+خرید {{ product.name }} | بافت کده
+{% endblock %}
+
+{% block og_description %}
+{{ product.description|striptags|truncatechars:180 }}
+{% endblock %}
+
+{% block twitter_title %}
+خرید {{ product.name }} | بافت کده
+{% endblock %}
+
+{% block twitter_description %}
+{{ product.description|striptags|truncatechars:180 }}
+{% endblock %}
+
+{% block og_image %}
+{% if product.ordered_images %}
+{{ request.scheme }}://{{ request.get_host }}{{ product.ordered_images.0.image.url }}
+{% else %}
+{{ request.scheme }}://{{ request.get_host }}{% static 'core/images/product-1.png' %}
+{% endif %}
 {% endblock %}
 
 {% block head %}
-بافت کده|محصول
+بافت کده | محصول
 {% endblock %}
 
 {% block url %}
-<!--dynamic get from db-->
+{{ request.scheme }}://{{ request.get_host }}{% url 'shop:product_detail' product.slug %}
 {% endblock %}
 
 {% block nav %}
@@ -24,6 +52,10 @@
 
 {% block icon %}
 fa-store
+{% endblock %}
+
+{% block meta_robots %}
+    index, follow
 {% endblock %}
 
 {% block extra_css %}
