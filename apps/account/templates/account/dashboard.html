@@ -1,0 +1,239 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده | حساب کاربری
+{% endblock %}
+
+{% block head %}
+بافت کده | داشبورد
+{% endblock %}
+
+{% block url %}
+/account/dashboard
+{% endblock %}
+
+{% block nav %}
+/shop
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+</header>
+<main class="account-page">
+    <div class="container">
+
+        <div class="account-heading">
+            <div>
+                <span class="account-eyebrow">حساب کاربری من</span>
+                <h1>سلام، {{ user.first_name|default:"دوست عزیز" }}!</h1>
+                <p>به پنل کاربری بافت کده خوش آمدید.</p>
+            </div>
+
+            <a href="/shop/" class="continue-shopping">
+                ادامه خرید
+                <span>←</span>
+            </a>
+        </div>
+
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <span>
+                            {{ user.first_name|default:"ک"|slice:":1" }}
+                        </span>
+                    </div>
+
+                    <div class="user-info">
+                        <h3>
+                            {{ user.first_name|default:"کاربر بافت کده" }}  
+                            {{ user.last_name|default:""}}
+                        </h3>
+                        <span>
+                            {{ user.phone_number|default:"" }}
+                        </span>
+                    </div>
+                </div>
+
+                <nav class="account-nav">
+
+                    <a href="/account/dashboard/" class="nav-item active">
+                        <span class="nav-icon">⌂</span>
+                        <span>پیشخوان</span>
+                    </a>
+
+                    <a href="/account/orders/" class="nav-item">
+                        <span class="nav-icon">▤</span>
+                        <span>سفارش‌های من</span>
+                    </a>
+
+                    <a href="/account/address/" class="nav-item">
+                        <span class="nav-icon">⌖</span>
+                        <span>آدرس‌های من</span>
+                    </a>
+
+                    <a href="/account/profile/edit/" class="nav-item">
+                        <span class="nav-icon">♙</span>
+                        <span>اطلاعات حساب کاربری</span>
+                    </a>
+
+                    <div class="nav-divider"></div>
+
+                    <a href="/account/logout/" class="nav-item logout-link">
+                        <span class="nav-icon">↪</span>
+                        <span>خروج از حساب</span>
+                    </a>
+
+                </nav>
+
+            </aside>
+
+            <section class="account-content">
+
+                <div class="welcome-card">
+                    <div class="welcome-text">
+                        <span>به بافت کده خوش آمدید</span>
+                        <h2>خریدی راحت‌تر، تجربه‌ای بهتر</h2>
+                        <p>
+                            از این بخش می‌توانید سفارش‌ها، آدرس‌ها و
+                            اطلاعات حساب کاربری خود را مدیریت کنید.
+                        </p>
+                        <a href="/shop/" class="welcome-btn">
+                            مشاهده محصولات
+                            <span>←</span>
+                        </a>
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <span>بافت</span>
+                        <span>کده</span>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <h2>خلاصه حساب کاربری</h2>
+                    <span>اطلاعات حساب شما</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <a href="/account/orders/" class="stat-card">
+                        <div class="stat-icon orders-icon">▤</div>
+                        <div class="stat-info">
+                            <span>تمام سفارش‌ها</span>
+                            <strong>{{ orders_count|default:0 }}</strong>
+                        </div>
+                        <span class="stat-arrow">←</span>
+                    </a>
+
+                    <a href="/account/address/" class="stat-card">
+                        <div class="stat-icon address-icon">⌖</div>
+                        <div class="stat-info">
+                            <span>آدرس‌های ثبت‌شده</span>
+                            <strong>{{ addresses_count|default:0 }}</strong>
+                        </div>
+                        <span class="stat-arrow">←</span>
+                    </a>
+
+                </div>
+
+                <div class="section-title orders-heading">
+                    <div>
+                        <h2>آخرین سفارش‌ها</h2>
+                        <span>وضعیت خریدهای اخیر شما</span>
+                    </div>
+
+                    <a href="/account/orders/" class="view-all">
+                        مشاهده همه
+                        <span>←</span>
+                    </a>
+                </div>
+
+                <div class="recent-orders">
+
+                    {% if recent_orders %}
+
+                        {% for order in recent_orders %}
+
+                            <div class="order-item">
+
+                                <div class="order-main">
+
+                                    <div class="order-number">
+                                        <span>شماره سفارش</span>
+                                        <strong>{{ order.order_number }}</strong>
+                                    </div>
+
+                                    <div class="order-date">
+                                        <span>تاریخ ثبت</span>
+                                        <strong>{{ order.created_at|date:"Y/m/d" }}</strong>
+                                    </div>
+
+                                    <div class="order-price">
+                                        <span>مبلغ سفارش</span>
+                                        <strong>
+                                            {{ order.total_amount|floatformat:0 }}
+                                            تومان
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                                <div class="order-footer">
+
+                                    <span class="order-status status-{{ order.customer_status_class }}">
+                                        {{ order.customer_status }}
+                                    </span>
+
+                                    <a href="/account/orders/{{ order.id }}/"
+                                    class="order-detail">
+                                        جزئیات سفارش
+                                        <span>←</span>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <div class="empty-orders">
+                            <div class="empty-icon">▤</div>
+                            <h3>هنوز سفارشی ثبت نکرده‌اید!</h3>
+                            <p>
+                                بعد از ثبت اولین سفارش، اطلاعات آن را
+                                می‌توانید از این قسمت مشاهده کنید.
+                            </p>
+                            <a href="/shop/" class="empty-btn">
+                                شروع خرید
+                                <span>←</span>
+                            </a>
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده|جزیات سفارش
+{% endblock %}
+
+{% block head %}
+بافت کده | جزیات
+{% endblock %}
+
+{% block url %}
+/account/order_detail
+{% endblock %}
+
+{% block nav %}
+/shop
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/order_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+</header>
+
+<main class="account-page">
+    <div class="container">
+        <div class="detail-breadcrumb">
+            <a href="{% url 'account:dashboard' %}">حساب کاربری</a>
+            <i class="fa-solid fa-angle-left"></i>
+            <a href="{% url 'account:orders' %}">سفارش‌های من</a>
+            <i class="fa-solid fa-angle-left"></i>
+            <span>جزئیات سفارش</span>
+        </div>
+
+        <div class="detail-heading">
+            <div>
+                <h1>جزئیات سفارش</h1>
+                <p>اطلاعات کامل سفارش شما</p>
+            </div>
+
+            <a href="{% url 'account:orders' %}" class="back-button">
+                <i class="fa-solid fa-arrow-right"></i>
+                بازگشت به سفارش‌ها
+            </a>
+        </div>
+
+        <section class="detail-card">
+
+            <div class="detail-card-header">
+                {% if order.status == "pending_payment" %}
+                <form
+                        method="POST"
+                        action="{% url 'account:order_delete' order.order_number %}"
+                        onsubmit="return confirm('آیا از حذف این سفارش اطمینان دارید؟');"
+                    >
+                        {% csrf_token %}
+
+                        <button type="submit" class="delete-order-button">
+                            <i class="fa-solid fa-trash"></i>
+                            حذف سفارش
+                        </button>
+                    </form>
+                {% endif %}
+
+                <div>
+                    <span>شماره سفارش</span>
+                    <strong class="order-number">
+                        {{ order.order_number }}
+                    </strong>
+                </div>
+
+                <span class="order-status status-{{ order.status }}">
+                    {{ order.get_status_display }}
+                </span>
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    <i class="fa-regular fa-calendar"></i>
+                    <div>
+                        <span>تاریخ ثبت سفارش</span>
+                        <strong>{{ order.created_at|date:"Y/m/d - H:i" }}</strong>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <i class="fa-solid fa-box"></i>
+                    <div>
+                        <span>تعداد اقلام</span>
+                        <strong>{{ items.count }} نوع محصول</strong>
+                    </div>
+                </div>
+
+                <div class="summary-item">
+                    <i class="fa-solid fa-wallet"></i>
+                    <div>
+                        <span>وضعیت سفارش</span>
+                        <strong>{{ order.get_status_display }}</strong>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="detail-card">
+
+            <div class="section-title">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <h2>محصولات سفارش</h2>
+            </div>
+
+            <div class="detail-products">
+
+                {% for item in items %}
+
+                    <div class="detail-product">
+
+                        <div class="detail-product-image">
+
+                            {% if item.product and item.product.images.first %}
+                                <img
+                                    src="{{ item.product.images.first.image.url }}"
+                                    alt="{{ item.product_name }}"
+                                    loading="lazy"
+                                >
+                            {% else %}
+                                <i class="fa-solid fa-image"></i>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="detail-product-info">
+
+                            <h3>{{ item.product_name }}</h3>
+
+                            {% if item.color_name %}
+                                <span>رنگ: {{ item.color_name }}</span>
+                            {% endif %}
+
+                            <span>تعداد: {{ item.quantity }}</span>
+
+                            <span>
+                                قیمت واحد:
+                                {{ item.unit_price|floatformat:0 }}
+                                تومان
+                            </span>
+
+                        </div>
+
+                        <div class="detail-product-price">
+                            <strong>
+                                {{ item.total_price|floatformat:0 }}
+                            </strong>
+                            <small>تومان</small>
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <p class="empty-message">
+                        محصولی برای این سفارش ثبت نشده است.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <section class="detail-card">
+
+            <div class="section-title">
+                <i class="fa-solid fa-location-dot"></i>
+                <h2>اطلاعات تحویل سفارش</h2>
+            </div>
+
+            <div class="address-details">
+
+                <div class="address-row">
+                    <span>نام گیرنده</span>
+                    <strong>{{ order.recipient_name }}</strong>
+                </div>
+
+                <div class="address-row">
+                    <span>شماره موبایل</span>
+                    <strong>{{ order.recipient_phone }}</strong>
+                </div>
+
+                <div class="address-row">
+                    <span>استان</span>
+                    <strong>{{ order.province }}</strong>
+                </div>
+
+                <div class="address-row">
+                    <span>شهر</span>
+                    <strong>{{ order.city }}</strong>
+                </div>
+
+                <div class="address-row">
+                    <span>کد پستی</span>
+                    <strong>{{ order.postal_code }}</strong>
+                </div>
+
+                <div class="address-row full-address">
+                    <span>آدرس کامل</span>
+                    <strong>{{ order.full_address }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="detail-card">
+
+            <div class="section-title">
+                <i class="fa-solid fa-credit-card"></i>
+                <h2>اطلاعات پرداخت</h2>
+            </div>
+
+            {% if payments %}
+
+                <div class="payment-list">
+
+                    {% for payment in payments %}
+
+                        <div class="payment-item">
+
+                            <div class="payment-info">
+                                <strong>درگاه زرین‌پال</strong>
+                                <span>
+                                    {{ payment.created_at|date:"Y/m/d - H:i" }}
+                                </span>
+
+                                {% if payment.tracking_code %}
+                                    <span>
+                                        کد پیگیری: {{ payment.tracking_code }}
+                                    </span>
+                                {% endif %}
+
+                                {% if payment.transaction_id %}
+                                    <span>
+                                        شناسه تراکنش: {{ payment.transaction_id }}
+                                    </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="payment-result payment-{{ payment.status }}">
+                                {{ payment.get_status_display }}
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="empty-message">
+                    هنوز اطلاعاتی برای پرداخت این سفارش ثبت نشده است.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+        <section class="detail-card price-card">
+
+            <div class="section-title">
+                <i class="fa-solid fa-receipt"></i>
+                <h2>صورتحساب سفارش</h2>
+            </div>
+
+            <div class="price-row">
+                <span>مجموع قیمت محصولات</span>
+                <strong>
+                    {{ order.subtotal|floatformat:0 }} تومان
+                </strong>
+            </div>
+
+            <div class="price-row">
+                <span>هزینه ارسال</span>
+                <strong>
+                    {{ order.shipping_cost|floatformat:0 }} تومان
+                </strong>
+            </div>
+
+            {% if order.discount_amount %}
+                <div class="price-row discount-row">
+                    <span>تخفیف</span>
+                    <strong>
+                        {{ order.discount_amount|floatformat:0 }} تومان
+                    </strong>
+                </div>
+            {% endif %}
+
+            <div class="price-total">
+                <span>مبلغ نهایی</span>
+                <strong>
+                    {{ order.total_amount|floatformat:0 }}
+                    <small>تومان</small>
+                </strong>
+            </div>
+        </section>
+    </div>
+</main>
+
+{% endblock %}

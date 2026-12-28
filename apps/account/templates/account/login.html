@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده | ورود یا ثبت نام
+{% endblock %}
+
+{% block head %}
+بافت کده | ورود
+{% endblock %}
+
+{% block url %}
+/login/
+{% endblock %}
+
+{% block nav %}
+/
+{% endblock %}
+
+{% block nav-title %}
+خانه
+{% endblock %}
+
+{% block icon %}
+fa-home
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+</header>
+<main>
+    <section class="auth-page">
+
+        <div class="auth-container">
+
+            <a href="/" class="auth-logo">
+                بافت کده
+            </a>
+
+            <div class="auth-card">
+                <div class="auth-step active" id="phone-step">
+
+                    <div class="auth-icon">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+
+                    <h1>ورود یا عضویت</h1>
+
+                    <p class="auth-description">
+                        برای ورود به حساب کاربری یا ساخت حساب جدید،
+                        شماره موبایل خود را وارد کنید.
+                    </p>
+
+                    <form id="phone-form" method="POST">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="phone">شماره موبایل</label>
+
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="09123456789"
+                                maxlength="11"
+                                inputmode="numeric"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            دریافت کد تأیید
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="auth-note">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        ورود و ثبت‌نام فقط با شماره موبایل انجام می‌شود.
+                    </div>
+
+                </div>
+
+                <div class="auth-step" id="otp-step">
+
+                    <div class="auth-icon">
+                        <i class="fa-solid fa-message"></i>
+                    </div>
+
+                    <h1>تأیید شماره موبایل</h1>
+
+                    <p class="auth-description">
+                        کد تأیید ۶ رقمی برای شماره زیر ارسال خواهد شد.
+                    </p>
+
+                    <div class="phone-display">
+                        <span id="display-phone"></span>
+
+                        <button type="button" id="edit-phone">
+                            ویرایش
+                        </button>
+                    </div>
+
+                    <form id="otp-form" method="POST">
+                        {% csrf_token %}
+                        <div class="form-group">
+                            <label for="otp">کد تأیید</label>
+
+                            <input
+                                type="text"
+                                id="otp"
+                                name="code"
+                                placeholder="------"
+                                maxlength="6"
+                                inputmode="numeric"
+                                autocomplete="one-time-code"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" class="auth-btn">
+                            تأیید و ورود
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="resend-section">
+
+                        <span id="resend-timer">
+                            ارسال مجدد کد تا ۰۱:۰۰
+                        </span>
+
+                        <button
+                            type="button"
+                            id="resend-code"
+                            disabled
+                        >
+                            ارسال مجدد کد
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="auth-terms">
+                با ورود یا ثبت‌نام، با
+                <a href="../../terms">قوانین و مقررات</a>
+                بافت کده موافقت می‌کنید.
+            </div>
+        </div>
+    </section>
+</main>
+
+<script src="{% static 'account/js/login.js' %}"> </script>
+
+{% endblock %}

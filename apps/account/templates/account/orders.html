@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده | سفارش ها
+{% endblock %}
+
+{% block head %}
+بافت کده | سفارش ها
+{% endblock %}
+
+{% block url %}
+/account/orders
+{% endblock %}
+
+{% block nav %}
+/shop
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/orders.css' %}">
+{% endblock %}
+
+{% block content %}
+</header>
+
+<main class="account-page">
+    <div class="container">
+
+        <div class="account-heading">
+            <h1>حساب کاربری من</h1>
+            <p>مدیریت حساب کاربری و سفارش‌های شما</p>
+        </div>
+
+        <div class="account-layout">
+
+            <!-- Sidebar -->
+            <aside class="account-sidebar">
+
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="user-info">
+                        <h3>
+                            {{ request.user.get_full_name|default:request.user }}
+                        </h3>
+                        <span>حساب کاربری شما</span>
+                    </div>
+                </div>
+
+                <nav class="account-nav">
+
+                    <a href="{% url 'account:dashboard' %}"
+                       class="nav-item">
+                        <i class="fa-solid fa-house"></i>
+                        <span>داشبورد</span>
+                    </a>
+
+                    <a href="{% url 'account:orders' %}"
+                       class="nav-item active">
+                        <i class="fa-solid fa-box"></i>
+                        <span>سفارش‌های من</span>
+                    </a>
+
+                    <a href="{% url 'account:address' %}"
+                       class="nav-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>آدرس‌های من</span>
+                    </a>
+
+                    <form action="{% url 'account:logout' %}"
+                          method="POST"
+                          class="logout-form">
+                        {% csrf_token %}
+
+                        <button type="submit" class="nav-item logout-item">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>خروج از حساب</span>
+                        </button>
+                    </form>
+
+                </nav>
+            </aside>
+
+            <section class="orders-content">
+
+                <div class="orders-header">
+                    <div>
+                        <h2>سفارش‌های من</h2>
+                        <p>تمام سفارش‌هایی که تاکنون ثبت کرده‌اید</p>
+                    </div>
+
+                    <div class="orders-count">
+                        <i class="fa-solid fa-box-open"></i>
+                        <span>{{ orders_count }} سفارش</span>
+                    </div>
+                </div>
+
+                {% if orders %}
+
+                    <div class="orders-list">
+
+                        {% for order in orders %}
+
+                            <article class="order-card">
+
+                                <!-- Order Header -->
+                                <div class="order-card-header">
+
+                                    <div class="order-number">
+                                        <span>شماره سفارش</span>
+                                        <strong>{{ order.order_number }}</strong>
+                                    </div>
+
+                                    <div class="order-status status-{{ order.status }}">
+                                        {{ order.get_status_display }}
+                                    </div>
+
+                                </div>
+
+                                <div class="order-meta">
+
+                                    <div class="meta-item">
+                                        <i class="fa-regular fa-calendar"></i>
+                                        <span>
+                                            {{ order.created_at|date:"Y/m/d" }}
+                                        </span>
+                                    </div>
+
+                                    <div class="meta-item">
+                                        <i class="fa-solid fa-box"></i>
+                                        <span>
+                                            {{ order.items.count }} نوع محصول
+                                        </span>
+                                    </div>
+
+                                    <div class="meta-item">
+                                        <i class="fa-solid fa-wallet"></i>
+                                        <span>
+                                            {% with payment=order.payments.all|first %}
+                                                {% if payment.status == "successful" %}
+                                                    پرداخت موفق
+                                                {% elif payment.status == "failed" %}
+                                                    پرداخت ناموفق
+                                                {% else %}
+                                                    در انتظار پرداخت
+                                                {% endif %}
+                                            {% endwith %}
+                                        </span>
+                                    </div>
+
+                                </div>
+
+                                <div class="order-products">
+
+                                    {% for item in order.items.all %}
+
+                                        <div class="order-product">
+
+                                            <div class="product-image">
+                                                {% if item.product and item.product.images.first %}
+                                                    <img
+                                                        src="{{ item.product.images.first.image.url }}"
+                                                        alt="{{ item.product_name }}"
+                                                        loading="lazy"
+                                                    >
+                                                {% else %}
+                                                    <i class="fa-solid fa-image"></i>
+                                                {% endif %}
+                                            </div>
+
+                                            <div class="product-info">
+                                                <h4>{{ item.product_name }}</h4>
+
+                                                {% if item.color_name %}
+                                                    <span>
+                                                        رنگ: {{ item.color_name }}
+                                                    </span>
+                                                {% endif %}
+
+                                                <span>
+                                                    تعداد: {{ item.quantity }}
+                                                </span>
+                                            </div>
+
+                                            <div class="product-price">
+                                                {{ item.total_price|floatformat:0 }}
+                                                <small>تومان</small>
+                                            </div>
+
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                                <div class="order-card-footer">
+
+                                    <div class="order-total">
+                                        <span>مبلغ نهایی</span>
+
+                                        <strong>
+                                            {{ order.total_amount|floatformat:0 }}
+                                            <small>تومان</small>
+                                        </strong>
+                                    </div>
+
+                                    {% if order.status == "pending_payment" %}
+                                        <span class="payment-hint">
+                                            <i class="fa-solid fa-circle-info"></i>
+                                            پرداخت این سفارش هنوز نهایی نشده است.
+                                        </span>
+                                    {% endif %}
+                                    <a href="{% url 'account:order_detail' order.order_number %}" class="order-detail-button">
+                                        مشاهده جزئیات
+                                        <i class="fa-solid fa-arrow-left"></i>
+                                    </a>
+                                </div>
+
+                            </article>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+                    <div class="empty-orders">
+
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+
+                        <h3>هنوز سفارشی ثبت نکرده‌اید!</h3>
+
+                        <p>
+                            وقتی محصولی از بافت کده سفارش دهید،
+                            اطلاعات آن در این قسمت نمایش داده می‌شود.
+                        </p>
+
+                        <a href="{% url 'shop:shop' %}" class="shop-button">
+                            مشاهده محصولات
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        </div>
+    </div>
+</main>
+
+{% endblock %}

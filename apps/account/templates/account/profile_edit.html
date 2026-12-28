@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+فروشگاه لیف بافت کده | ویرایش حساب کاربری
+{% endblock %}
+
+{% block head %}
+بافت کده | ویرایش
+{% endblock %}
+
+{% block url %}
+/account/profile/edit
+{% endblock %}
+
+{% block nav %}
+/shop
+{% endblock %}
+
+{% block nav-title %}
+فروشگاه
+{% endblock %}
+
+{% block icon %}
+fa-store
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'account/css/profile_edit.css' %}">
+{% endblock %}
+
+{% block content %}
+<main class="account-page">
+    <div class="container">
+
+        <div class="account-heading">
+            <div>
+                <span class="account-eyebrow">حساب کاربری من</span>
+                <h1>اطلاعات حساب کاربری</h1>
+                <p>اطلاعات شخصی خود را مدیریت کنید.</p>
+            </div>
+
+            <a href="/shop/" class="continue-shopping">
+                ادامه خرید
+                <span>←</span>
+            </a>
+        </div>
+
+        <div class="account-layout">
+
+            <aside class="account-sidebar">
+
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <span>{{ user.first_name|default:"ک"|slice:":1" }}</span>
+                    </div>
+
+                    <div class="user-info">
+                        <h3>
+                            {{ user.first_name }}
+                            {{ user.last_name }}
+                        </h3>
+                        <span>{{ user.phone_number }}</span>
+                    </div>
+                </div>
+
+                <nav class="account-nav">
+
+                    <a href="/account/dashboard/" class="nav-item">
+                        <span class="nav-icon">⌂</span>
+                        <span>پیشخوان</span>
+                    </a>
+
+                    <a href="/account/orders/" class="nav-item">
+                        <span class="nav-icon">▤</span>
+                        <span>سفارش‌های من</span>
+                    </a>
+
+                    <a href="/account/address/" class="nav-item">
+                        <span class="nav-icon">⌖</span>
+                        <span>آدرس‌های من</span>
+                    </a>
+
+                    <a href="/account/profile/edit/" class="nav-item active">
+                        <span class="nav-icon">♙</span>
+                        <span>اطلاعات حساب کاربری</span>
+                    </a>
+
+                    <div class="nav-divider"></div>
+
+                    <a href="/account/logout/" class="nav-item logout-link">
+                        <span class="nav-icon">↪</span>
+                        <span>خروج از حساب</span>
+                    </a>
+
+                </nav>
+
+            </aside>
+
+            <section class="account-content">
+
+                <div class="profile-card">
+
+                    <div class="profile-card-heading">
+                        <div>
+                            <h2>اطلاعات شخصی</h2>
+                            <p>مشخصات حساب کاربری خود را ویرایش کنید.</p>
+                        </div>
+
+                        <div class="profile-heading-icon">♙</div>
+                    </div>
+
+                    {% if messages %}
+                        <div class="profile-messages">
+                            {% for message in messages %}
+                                <div class="profile-message {{ message.tags }}">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <form method="POST" class="profile-form">
+                        {% csrf_token %}
+
+                        <div class="profile-form-grid">
+
+                            <div class="profile-field">
+                                <label for="first_name">نام</label>
+                                <input
+                                    type="text"
+                                    id="first_name"
+                                    name="first_name"
+                                    value="{{ user.first_name }}"
+                                    placeholder="نام خود را وارد کنید"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="profile-field">
+                                <label for="last_name">نام خانوادگی</label>
+                                <input
+                                    type="text"
+                                    id="last_name"
+                                    name="last_name"
+                                    value="{{ user.last_name }}"
+                                    placeholder="نام خانوادگی خود را وارد کنید"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="profile-field full-width">
+                                <label for="phone_number">شماره موبایل</label>
+                                <div class="phone-field">
+                                    <input
+                                        type="text"
+                                        id="phone_number"
+                                        value="{{ user.phone_number }}"
+                                        readonly
+                                        dir="ltr"
+                                    >
+
+                                    {% if user.is_phone_verified %}
+                                        <span class="phone-verified">
+                                            ✓ تأیید شده
+                                        </span>
+                                    {% else %}
+                                        <span class="phone-unverified">
+                                            تأیید نشده
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <small>
+                                    شماره موبایل شناسه ورود شماست و از این قسمت قابل تغییر نیست.
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="profile-account-info">
+
+                            <div>
+                                <span>تاریخ عضویت</span>
+                                <strong>
+                                    {{ user.date_joined|date:"Y/m/d" }}
+                                </strong>
+                            </div>
+
+                            <div>
+                                <span>وضعیت حساب</span>
+                                <strong>
+                                    {% if user.is_active %}
+                                        فعال
+                                    {% else %}
+                                        غیرفعال
+                                    {% endif %}
+                                </strong>
+                            </div>
+
+                        </div>
+
+                        <div class="profile-form-footer">
+                            <button type="submit" class="profile-save-btn">
+                                ذخیره تغییرات
+                                <span>←</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+{% endblock %}
