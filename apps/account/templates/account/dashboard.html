@@ -203,7 +203,7 @@ noindex, follow
                                         {{ order.customer_status }}
                                     </span>
 
-                                    <a href="/account/orders/{{ order.id }}/"
+                                    <a href="{% url 'account:order_detail' order.order_number %}"
                                     class="order-detail">
                                         جزئیات سفارش
                                         <span>←</span>
