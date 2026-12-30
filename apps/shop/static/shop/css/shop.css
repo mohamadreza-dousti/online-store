@@ -53,21 +53,30 @@
     direction: rtl;
 }
 
-.section-header {
-    margin-bottom: 30px;
+.shop-header {
+    background: linear-gradient(
+        0deg,
+        rgba(207, 237, 185, 1) 32%,
+        rgba(232, 232, 209, 1) 100%
+    );
+    width: 100%;
 }
 
-.shop-header {
-    background: #cfedb9;
-    background: linear-gradient(0deg, rgba(207, 237, 185, 1) 32%, rgba(232, 232, 209, 1) 100%);
+.section-header {
+    width: 100%;
+    margin-bottom: 30px;
+    text-align: center;
 }
 
 .section-header h1 {
+    width: 100%;
+    box-sizing: border-box;
     font-size: 24px;
     font-weight: 600;
     color: #302f2a;
     text-align: center;
-    padding: 10px 40px 10px 0;
+    padding: 10px 0;
+    margin: 0;
 }
 
 
