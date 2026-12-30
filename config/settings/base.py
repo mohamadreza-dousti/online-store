@@ -84,6 +84,10 @@ OTP_EXPIRY_SECONDS = 120
 OTP_MAX_ATTEMPTS = 5
 OTP_RESEND_INTERVAL_SECONDS = 60
 
+USE_THOUSAND_SEPARATOR = True
+THOUSAND_SEPARATOR = ','
+NUMBER_GROUPING = 3
+
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
